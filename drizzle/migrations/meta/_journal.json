@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796848874402,
+      "tag": "0000_forex_platform_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796848968417,
+      "tag": "0001_richer_sample_prices",
+      "breakpoints": true
+    }
+  ]
+}

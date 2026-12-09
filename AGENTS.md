@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Balances, transactions and positions change only through database functions (`request_transaction`, `open_position`, `close_position`, `admin_review_transaction`, `admin_set_account_status`); the app has read-only table access apart from a customer's own name and phone. Why: customers must never be able to edit money figures.
+- Signed-in pages live under `src/routes/_authenticated/` (client-only gate) and read data with the browser client via `src/lib/queries.ts`; row-level security scopes the rows. Admin pages live under `_authenticated/admin/` and the admin role is in `user_roles`, checked with `has_role`.
+- Sample prices come from `samplePrice()` in `src/lib/market.ts`, which must stay identical to `public.sample_price()` in the database. Why: the database price is what a simulated trade executes at.
+- Anything showing balances, trades or prices carries a "simulated" / "sample data" label, and no page claims a licence or regulation.
