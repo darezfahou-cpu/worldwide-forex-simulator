@@ -51,6 +51,7 @@ const links = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/wallet", label: "Wallet", icon: Wallet },
   { to: "/trade", label: "Trade", icon: CandlestickChart },
+  { to: "/real", label: "Professional", mobileLabel: "Pro", icon: Wallet },
   { to: "/profile", label: "Profile", icon: UserRound },
 ] as const;
 
@@ -79,7 +80,7 @@ function Shell() {
             <Logo compact />
             <nav className="hidden items-center gap-1 lg:flex" aria-label="Account">
               {links.map((l) => (
-                <Link key={l.to} to={l.to} className={linkClass}>
+                <Link key={l.to} to={l.to} className={linkClass} aria-label={l.to === "/real" ? "Professional Trading Account" : undefined}>
                   <l.icon className="size-4" />
                   {l.label}
                 </Link>
@@ -126,24 +127,29 @@ function Shell() {
             <p className="text-sm font-semibold text-primary">Demo account · Active</p>
             <p className="mt-1 text-xs text-muted-foreground">Practise with simulated funds. Your dashboard, wallet and trades use this account.</p>
           </div>
-          <div className="rounded-lg border bg-card px-4 py-3">
-            <p className="text-sm font-semibold">Real account · Coming soon</p>
-            <p className="mt-1 text-xs text-muted-foreground">Not open for deposits, withdrawals or trading yet. No real money is accepted.</p>
-          </div>
+          <Link
+            to="/real"
+            aria-label="Open Professional Trading Account"
+            className="rounded-lg border bg-card px-4 py-3 transition-colors hover:border-primary/50 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <p className="text-sm font-semibold">Professional Trading Account · Simulated</p>
+            <p className="mt-1 text-xs text-muted-foreground">Independent virtual balance, positions and transaction history. No real money is accepted.</p>
+          </Link>
         </div>
         <SimulatedNote className="mb-5" />
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Account">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Account">
         {links.map((l) => (
           <Link
             key={l.to}
             to={l.to}
-            className="flex flex-col items-center gap-1 py-2.5 text-[11px] text-muted-foreground data-[status=active]:text-primary"
+            aria-label={l.to === "/real" ? "Professional Trading Account" : l.label}
+            className="flex min-w-0 flex-col items-center gap-1 py-2.5 text-[10px] leading-tight text-muted-foreground data-[status=active]:text-primary"
           >
             <l.icon className="size-5" />
-            {l.label}
+            {"mobileLabel" in l ? l.mobileLabel : l.label}
           </Link>
         ))}
       </nav>
