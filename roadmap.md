@@ -10,3 +10,4 @@
 - [x] Demo account active, Real account shown as coming soon
 - [ ] Rotating fictional activity is on hold: owner requested no label, but invented financial activity must be clearly identified as examples. Existing display stays unchanged.
 - [x] Phone and desktop fit verified at 320, 430, 768 and 1280 pixels: public, customer and administrator pages; phone menu, trading controls and contained table scrolling.
+- [ ] Real account: waiting for owner to choose broker-connected trading, activation requests, or preparation-only screens; keep real funding and execution disabled meanwhile.
