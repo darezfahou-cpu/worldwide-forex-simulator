@@ -53,7 +53,7 @@ export function Stat({
   );
 }
 
-export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+export function PageTitle({ title, subtitle }: { title: string; subtitle?: string | undefined }) {
   return (
     <div className="mb-5">
       <h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1>

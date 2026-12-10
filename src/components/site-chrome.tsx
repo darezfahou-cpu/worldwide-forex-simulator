@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand";
 import { useSessionUser } from "@/hooks/use-platform";
+import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 export function SiteHeader() {
   const { data: user } = useSessionUser();
@@ -54,9 +55,18 @@ export function SiteFooter() {
         <div>
           <h3 className="text-sm font-semibold">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li>Email: [your support email]</li>
-            <li>Phone: [your phone number]</li>
-            <li>Address: [your office address]</li>
+            <li>
+              Email:{" "}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="break-all hover:text-foreground">
+                {SUPPORT_EMAIL}
+              </a>
+            </li>
+            <li>
+              WhatsApp:{" "}
+              <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">
+                {SUPPORT_WHATSAPP}
+              </a>
+            </li>
           </ul>
         </div>
         <div>

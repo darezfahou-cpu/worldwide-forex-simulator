@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Logo, SimulatedNote } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { isAdminQuery, profileQuery } from "@/lib/queries";
+import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 // Everything under this layout needs a signed-in customer. The session lives in the browser,
 // so the gate runs client-side only.
@@ -109,7 +110,15 @@ function Shell() {
         {profile?.status === "suspended" && (
           <p role="alert" className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
             Your account is suspended. You can view your information, but new transactions and trades are
-            disabled. Please contact support.
+            disabled. Please contact support on WhatsApp{" "}
+            <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" className="underline">
+              {SUPPORT_WHATSAPP}
+            </a>{" "}
+            or at{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">
+              {SUPPORT_EMAIL}
+            </a>
+            .
           </p>
         )}
         <SimulatedNote className="mb-5" />
