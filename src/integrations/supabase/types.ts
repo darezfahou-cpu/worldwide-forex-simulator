@@ -14,6 +14,100 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_feed: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          message: string
+          who: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          message: string
+          who: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          message?: string
+          who?: string
+        }
+        Relationships: []
+      }
+      market_candles: {
+        Row: {
+          pair: string
+          points: NonNullable<Json>
+          span: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          pair: string
+          points?: NonNullable<Json>
+          span: number
+          updated_at?: string
+        }
+        Update: {
+          pair?: string
+          points?: NonNullable<Json>
+          span?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      market_feed: {
+        Row: {
+          id: number
+          last_attempt_at: string
+          last_error: string | null
+          last_success_at: string | null
+          plan_checked_at: string | null
+          refresh_seconds: number
+        }
+        ComputedFields: never
+        Insert: {
+          id: number
+          last_attempt_at?: string
+          last_error?: string | null
+          last_success_at?: string | null
+          plan_checked_at?: string | null
+          refresh_seconds?: number
+        }
+        Update: {
+          id?: number
+          last_attempt_at?: string
+          last_error?: string | null
+          last_success_at?: string | null
+          plan_checked_at?: string | null
+          refresh_seconds?: number
+        }
+        Relationships: []
+      }
+      market_quotes: {
+        Row: {
+          pair: string
+          price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          pair: string
+          price: number
+          updated_at?: string
+        }
+        Update: {
+          pair?: string
+          price?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       positions: {
         Row: {
           close_price: number | null
@@ -24,6 +118,7 @@ export type Database = {
           opened_at: string
           pair: string
           pnl: number | null
+          price_source: string
           side: string
           status: string
           user_id: string
@@ -38,6 +133,7 @@ export type Database = {
           opened_at?: string
           pair: string
           pnl?: number | null
+          price_source?: string
           side: string
           status?: string
           user_id: string
@@ -51,6 +147,7 @@ export type Database = {
           opened_at?: string
           pair?: string
           pnl?: number | null
+          price_source?: string
           side?: string
           status?: string
           user_id?: string
@@ -180,6 +277,10 @@ export type Database = {
         Returns: undefined
       }
       available_balance: { Args: { _uid: string }; Returns: number }
+      claim_market_refresh: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       close_position: { Args: { _id: string }; Returns: number }
       has_role: {
         Args: {
@@ -188,6 +289,8 @@ export type Database = {
         }
         Returns: boolean
       }
+      live_feed_active: { Args: Record<PropertyKey, never>; Returns: boolean }
+      masked_name: { Args: { _uid: string }; Returns: string }
       open_position: {
         Args: { _lots: number; _pair: string; _side: string }
         Returns: string

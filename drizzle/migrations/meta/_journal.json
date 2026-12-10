@@ -15,6 +15,13 @@
       "when": 1796848968417,
       "tag": "0001_richer_sample_prices",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796863856279,
+      "tag": "0002_live_quotes_and_public_activity",
+      "breakpoints": true
     }
   ]
 }
