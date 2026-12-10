@@ -10,4 +10,7 @@
 - [x] Demo account active, Real account shown as coming soon
 - [ ] Rotating fictional activity is on hold: owner requested no label, but invented financial activity must be clearly identified as examples. Existing display stays unchanged.
 - [x] Phone and desktop fit verified at 320, 430, 768 and 1280 pixels: public, customer and administrator pages; phone menu, trading controls and contained table scrolling.
-- [ ] Real account: waiting for owner to choose broker-connected trading, activation requests, or preparation-only screens; keep real funding and execution disabled meanwhile.
+- [ ] Real account: isolated account ledger, positions, server-authorized execution and risk rules.
+- [ ] Independent market engine, persistent candlesticks, quotes and configurable spreads.
+- [ ] Professional Real account workspace with funding, history, margin and order controls; preserve Demo.
+- [ ] Verify Real account trading, risk, persistence, authorization and mobile/desktop layouts.

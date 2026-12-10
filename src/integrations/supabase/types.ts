@@ -39,6 +39,298 @@ export type Database = {
         }
         Relationships: []
       }
+      brokerage_accounts: {
+        Row: {
+          balance: number
+          created_at: string
+          currency: string
+          execution_source: string
+          id: string
+          leverage: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          created_at?: string
+          currency?: string
+          execution_source?: string
+          id?: string
+          leverage?: number
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          currency?: string
+          execution_source?: string
+          id?: string
+          leverage?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brokerage_accounts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      brokerage_candles: {
+        Row: {
+          close: number
+          high: number
+          low: number
+          open: number
+          symbol: string
+          time: number
+          timeframe: number
+        }
+        ComputedFields: never
+        Insert: {
+          close: number
+          high: number
+          low: number
+          open: number
+          symbol: string
+          time: number
+          timeframe: number
+        }
+        Update: {
+          close?: number
+          high?: number
+          low?: number
+          open?: number
+          symbol?: string
+          time?: number
+          timeframe?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brokerage_candles_symbol_fkey"
+            columns: ["symbol"]
+            isOneToOne: false
+            referencedRelation: "brokerage_instruments"
+            referencedColumns: ["symbol"]
+          },
+        ]
+      }
+      brokerage_instruments: {
+        Row: {
+          decimals: number
+          name: string
+          phase: number
+          pip_size: number
+          reference_note: string
+          reference_price: number
+          spread_pips: number
+          symbol: string
+          volatility: number
+        }
+        ComputedFields: never
+        Insert: {
+          decimals: number
+          name: string
+          phase: number
+          pip_size: number
+          reference_note?: string
+          reference_price: number
+          spread_pips?: number
+          symbol: string
+          volatility?: number
+        }
+        Update: {
+          decimals?: number
+          name?: string
+          phase?: number
+          pip_size?: number
+          reference_note?: string
+          reference_price?: number
+          spread_pips?: number
+          symbol?: string
+          volatility?: number
+        }
+        Relationships: []
+      }
+      brokerage_orders: {
+        Row: {
+          account_id: string
+          created_at: string
+          execution_source: string
+          fill_price: number
+          id: string
+          kind: string
+          position_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          created_at?: string
+          execution_source?: string
+          fill_price: number
+          id?: string
+          kind: string
+          position_id: string
+          status?: string
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          execution_source?: string
+          fill_price?: number
+          id?: string
+          kind?: string
+          position_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brokerage_orders_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "brokerage_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brokerage_orders_position_id_fkey"
+            columns: ["position_id"]
+            isOneToOne: false
+            referencedRelation: "brokerage_positions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      brokerage_positions: {
+        Row: {
+          account_id: string
+          checked_at: string
+          close_price: number | null
+          close_reason: string | null
+          closed_at: string | null
+          execution_source: string
+          id: string
+          lots: number
+          margin: number
+          open_price: number
+          opened_at: string
+          pnl: number | null
+          side: string
+          spread_pips: number
+          status: string
+          stop_loss: number | null
+          symbol: string
+          take_profit: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          checked_at?: string
+          close_price?: number | null
+          close_reason?: string | null
+          closed_at?: string | null
+          execution_source?: string
+          id?: string
+          lots: number
+          margin: number
+          open_price: number
+          opened_at?: string
+          pnl?: number | null
+          side: string
+          spread_pips: number
+          status?: string
+          stop_loss?: number | null
+          symbol: string
+          take_profit?: number | null
+        }
+        Update: {
+          account_id?: string
+          checked_at?: string
+          close_price?: number | null
+          close_reason?: string | null
+          closed_at?: string | null
+          execution_source?: string
+          id?: string
+          lots?: number
+          margin?: number
+          open_price?: number
+          opened_at?: string
+          pnl?: number | null
+          side?: string
+          spread_pips?: number
+          status?: string
+          stop_loss?: number | null
+          symbol?: string
+          take_profit?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brokerage_positions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "brokerage_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brokerage_positions_symbol_fkey"
+            columns: ["symbol"]
+            isOneToOne: false
+            referencedRelation: "brokerage_instruments"
+            referencedColumns: ["symbol"]
+          },
+        ]
+      }
+      brokerage_transactions: {
+        Row: {
+          account_id: string
+          amount: number
+          balance_after: number
+          created_at: string
+          id: string
+          note: string
+          position_id: string | null
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          amount: number
+          balance_after: number
+          created_at?: string
+          id?: string
+          note?: string
+          position_id?: string | null
+          type: string
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          balance_after?: number
+          created_at?: string
+          id?: string
+          note?: string
+          position_id?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brokerage_transactions_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "brokerage_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brokerage_transactions_position_id_fkey"
+            columns: ["position_id"]
+            isOneToOne: false
+            referencedRelation: "brokerage_positions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       market_candles: {
         Row: {
           pair: string
@@ -283,6 +575,57 @@ export type Database = {
         Returns: undefined
       }
       available_balance: { Args: { _uid: string }; Returns: number }
+      brokerage_activate: { Args: Record<PropertyKey, never>; Returns: string }
+      brokerage_amend: {
+        Args: { _id: string; _sl: number; _tp: number }
+        Returns: undefined
+      }
+      brokerage_close: { Args: { _id: string }; Returns: undefined }
+      brokerage_exit: {
+        Args: { _side: string; _spread: number; _symbol: string; _time: number }
+        Returns: number
+      }
+      brokerage_finish: {
+        Args: { _at: string; _id: string; _price: number; _reason: string }
+        Returns: undefined
+      }
+      brokerage_fund: {
+        Args: { _amount: number; _type: string }
+        Returns: string
+      }
+      brokerage_mid: {
+        Args: { _symbol: string; _time: number }
+        Returns: number
+      }
+      brokerage_open: {
+        Args: {
+          _lots: number
+          _side: string
+          _sl?: number
+          _symbol: string
+          _tp?: number
+        }
+        Returns: string
+      }
+      brokerage_pnl: {
+        Args: {
+          _exit: number
+          _lots: number
+          _open: number
+          _side: string
+          _symbol: string
+        }
+        Returns: number
+      }
+      brokerage_set_spread: {
+        Args: { _pips: number; _symbol: string }
+        Returns: undefined
+      }
+      brokerage_snapshot: {
+        Args: { _page?: number; _symbol?: string; _timeframe?: number }
+        Returns: Json
+      }
+      brokerage_sync: { Args: { _account: string }; Returns: boolean }
       claim_market_refresh: {
         Args: Record<PropertyKey, never>
         Returns: boolean
