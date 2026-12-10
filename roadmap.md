@@ -8,3 +8,4 @@
 - [ ] Live prices wait on Twelve Data business plan/display rights; live charts and live-price trades cannot be exercised on current Basic plan
 - [x] Public activity feed on home page (masked names, labelled demo)
 - [x] Demo account active, Real account shown as coming soon
+- [ ] Rotating fictional activity is on hold: owner requested no label, but invented financial activity must be clearly identified as examples. Existing display stays unchanged.
