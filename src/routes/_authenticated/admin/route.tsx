@@ -22,13 +22,13 @@ function AdminLayout() {
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Administrator</p>
-        <nav className="flex gap-1 rounded-lg bg-muted p-1" aria-label="Admin">
+        <nav className="flex max-w-full gap-1 overflow-x-auto rounded-lg bg-muted p-1" aria-label="Admin">
           {tabs.map((t) => (
             <Link
               key={t.to}
               to={t.to}
               activeOptions={{ exact: t.exact }}
-              className="rounded-md px-3 py-1.5 text-sm text-muted-foreground data-[status=active]:bg-background data-[status=active]:text-foreground"
+              className="flex min-h-11 shrink-0 items-center rounded-md px-3 py-1.5 text-sm text-muted-foreground data-[status=active]:bg-background data-[status=active]:text-foreground"
             >
               {t.label}
             </Link>

@@ -9,3 +9,4 @@
 - [x] Public activity feed on home page (masked names, labelled demo)
 - [x] Demo account active, Real account shown as coming soon
 - [ ] Rotating fictional activity is on hold: owner requested no label, but invented financial activity must be clearly identified as examples. Existing display stays unchanged.
+- [x] Phone and desktop fit verified at 320, 430, 768 and 1280 pixels: public, customer and administrator pages; phone menu, trading controls and contained table scrolling.

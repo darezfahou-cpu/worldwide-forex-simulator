@@ -72,12 +72,12 @@ function Shell() {
     "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-foreground";
 
   return (
-    <div className="min-h-screen pb-20 md:pb-0">
+    <div className="min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
         <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-6">
             <Logo compact />
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Account">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Account">
               {links.map((l) => (
                 <Link key={l.to} to={l.to} className={linkClass}>
                   <l.icon className="size-4" />
@@ -94,11 +94,11 @@ function Shell() {
           </div>
           <div className="flex items-center gap-2">
             {isAdmin && (
-              <Button asChild size="sm" variant="outline" className="md:hidden">
+              <Button asChild size="sm" variant="outline" className="min-h-11 lg:hidden">
                 <Link to="/admin">Admin</Link>
               </Button>
             )}
-            <Button size="sm" variant="ghost" onClick={signOut}>
+            <Button size="sm" variant="ghost" className="min-h-11" onClick={signOut}>
               <LogOut />
               Log out
             </Button>
@@ -108,7 +108,7 @@ function Shell() {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         {profile?.status === "suspended" && (
-          <p role="alert" className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          <p role="alert" className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm wrap-anywhere text-destructive">
             Your account is suspended. You can view your information, but new transactions and trades are
             disabled. Please contact support on WhatsApp{" "}
             <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" className="underline">
@@ -135,7 +135,7 @@ function Shell() {
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-background/95 backdrop-blur-md md:hidden" aria-label="Account">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Account">
         {links.map((l) => (
           <Link
             key={l.to}

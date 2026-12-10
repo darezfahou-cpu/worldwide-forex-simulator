@@ -12,11 +12,11 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-xl border bg-card p-4 shadow-card sm:p-5", className)}>
+    <section className={cn("min-w-0 rounded-xl border bg-card p-4 shadow-card sm:p-5", className)}>
       {(title || action) && (
-        <div className="mb-4 flex items-center justify-between gap-3">
-          {title && <h3 className="min-w-0 truncate text-base font-semibold">{title}</h3>}
-          {action && <div className="shrink-0">{action}</div>}
+        <div className="mb-4 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+          {title && <h3 className="min-w-0 text-base font-semibold">{title}</h3>}
+          {action && <div className="max-w-full sm:shrink-0">{action}</div>}
         </div>
       )}
       {children}
@@ -36,7 +36,7 @@ export function Stat({
   tone?: "gold" | "up" | "down";
 }) {
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-card">
+    <div className="min-w-0 rounded-xl border bg-card p-4 shadow-card">
       <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
       <p
         className={cn(

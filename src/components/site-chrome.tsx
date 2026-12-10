@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand";
 import { useSessionUser } from "@/hooks/use-platform";
@@ -6,6 +8,7 @@ import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/sup
 
 export function SiteHeader() {
   const { data: user } = useSessionUser();
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
@@ -18,7 +21,7 @@ export function SiteHeader() {
             <a href="/#faq" className="hover:text-foreground">FAQ</a>
           </nav>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="hidden items-center gap-2 sm:flex">
           {user ? (
             <Button asChild size="sm">
               <Link to="/dashboard">My dashboard</Link>
@@ -36,7 +39,26 @@ export function SiteHeader() {
             </>
           )}
         </div>
+        <Button type="button" variant="outline" size="icon" className="size-11 sm:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-site-menu" onClick={() => setMenuOpen(open => !open)}>
+          {menuOpen ? <X /> : <Menu />}
+        </Button>
       </div>
+      {menuOpen && (
+        <nav id="mobile-site-menu" aria-label="Mobile main" className="space-y-3 border-t px-4 py-4 sm:hidden">
+          <div className="grid grid-cols-2 gap-2">
+            {user ? <Button asChild className="col-span-2 min-h-11"><Link to="/dashboard" onClick={() => setMenuOpen(false)}>My dashboard</Link></Button> : <>
+              <Button asChild variant="outline" className="min-h-11"><Link to="/auth" onClick={() => setMenuOpen(false)}>Login</Link></Button>
+              <Button asChild className="min-h-11"><Link to="/auth" search={{ mode: "register" }} onClick={() => setMenuOpen(false)}>Get Started</Link></Button>
+            </>}
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-sm">
+            <a href="/#services" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>Services</a>
+            <a href="/#markets" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>Market insights</a>
+            <a href="/#why-us" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>Why choose us</a>
+            <a href="/#faq" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>FAQ</a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
@@ -44,7 +66,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t bg-card/40">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
