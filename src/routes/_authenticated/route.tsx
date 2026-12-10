@@ -121,6 +121,16 @@ function Shell() {
             .
           </p>
         )}
+        <div className="mb-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-primary/50 bg-primary/10 px-4 py-3">
+            <p className="text-sm font-semibold text-primary">Demo account · Active</p>
+            <p className="mt-1 text-xs text-muted-foreground">Practise with simulated funds. Your dashboard, wallet and trades use this account.</p>
+          </div>
+          <div className="rounded-lg border bg-card px-4 py-3">
+            <p className="text-sm font-semibold">Real account · Coming soon</p>
+            <p className="mt-1 text-xs text-muted-foreground">Not open for deposits, withdrawals or trading yet. No real money is accepted.</p>
+          </div>
+        </div>
         <SimulatedNote className="mb-5" />
         <Outlet />
       </main>

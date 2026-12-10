@@ -15,6 +15,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { SampleDataBadge } from "@/components/brand";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { PublicActivity } from "@/components/public-activity";
 import { Sparkline } from "@/components/sparkline";
 import { formatPrice, PAIRS, priceSeries, samplePrice } from "@/lib/market";
 import { cn } from "@/lib/utils";
@@ -228,6 +229,7 @@ function Index() {
             </div>
           </div>
         </section>
+        <PublicActivity />
       </main>
       <SiteFooter />
     </div>

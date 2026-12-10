@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { PageTitle, Panel, Stat } from "@/components/panel";
 import { StatusBadge } from "@/components/status-badge";
 import { TransactionsTable } from "@/components/transactions-table";
+import { useLiveMarket } from "@/hooks/use-live-market";
+import { quoteIsFresh } from "@/lib/live-market";
 import { useNowSec } from "@/hooks/use-platform";
 import { accountId, summarize } from "@/lib/account";
 import { dateTime, money, signedMoney } from "@/lib/format";
@@ -23,11 +25,16 @@ function Dashboard() {
   const { data: txs = [] } = useQuery(transactionsQuery(user.id));
   const { data: positions = [] } = useQuery(positionsQuery(user.id));
   const now = useNowSec(2000);
+  const market = useLiveMarket();
 
   const s = summarize(Number(profile?.balance ?? 0), txs, positions);
   const open = positions.filter((p) => p.status === "open");
   const unrealized = open.reduce(
-    (a, p) => a + pnlUsd(p.pair, p.side, Number(p.lots), Number(p.open_price), samplePrice(p.pair, now)),
+    (a, p) => {
+      const q = market.data?.quotes.find(q => q.pair === p.pair);
+      const current = p.price_source === "live" ? (quoteIsFresh(q, now) && q ? q.price : Number(p.open_price)) : samplePrice(p.pair, now);
+      return a + pnlUsd(p.pair, p.side, Number(p.lots), Number(p.open_price), current);
+    },
     0,
   );
 
@@ -153,7 +160,7 @@ function Dashboard() {
             <Row label="Equity" value={money(s.balance + unrealized)} />
           </dl>
           <p className="mt-4 text-xs text-muted-foreground">
-            Simulated trading results based on sample prices. Not investment returns.
+            Simulated trading results. Live-price positions use the latest available quote; stale quotes are excluded. Not investment returns.
           </p>
         </Panel>
       </div>

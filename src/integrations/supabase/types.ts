@@ -92,18 +92,24 @@ export type Database = {
       market_quotes: {
         Row: {
           pair: string
+          percent_change: number
           price: number
+          quoted_at: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           pair: string
+          percent_change?: number
           price: number
+          quoted_at?: string
           updated_at?: string
         }
         Update: {
           pair?: string
+          percent_change?: number
           price?: number
+          quoted_at?: string
           updated_at?: string
         }
         Relationships: []

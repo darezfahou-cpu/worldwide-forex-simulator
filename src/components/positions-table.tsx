@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { LiveQuote } from "@/lib/live-market";
+import { quoteIsFresh } from "@/lib/live-market";
 import type { Position } from "@/lib/account";
 import { dateTime, signedMoney } from "@/lib/format";
 import { formatPrice, pnlUsd, samplePrice } from "@/lib/market";
@@ -8,6 +10,7 @@ import { cn } from "@/lib/utils";
 export function PositionsTable({
   rows,
   nowSec,
+  liveQuotes = [],
   onClose,
   closing = false,
   empty,
@@ -15,6 +18,7 @@ export function PositionsTable({
   rows: Position[];
   /** Pass the current time to show a running result for open positions. */
   nowSec?: number;
+  liveQuotes?: LiveQuote[];
   onClose?: (id: string) => void;
   closing?: boolean;
   empty: string;
@@ -40,14 +44,17 @@ export function PositionsTable({
         <TableBody>
           {rows.map((p) => {
             const isOpen = p.status === "open";
-            const current = isOpen && nowSec !== undefined ? samplePrice(p.pair, nowSec) : p.close_price;
+            const q = liveQuotes.find(q => q.pair === p.pair);
+            const current = isOpen && nowSec !== undefined
+              ? p.price_source === "live" ? (quoteIsFresh(q, nowSec) && q ? Number(q.price) : null) : samplePrice(p.pair, nowSec)
+              : p.close_price;
             const result =
               isOpen && current !== null
                 ? pnlUsd(p.pair, p.side, Number(p.lots), Number(p.open_price), Number(current))
                 : p.pnl;
             return (
               <TableRow key={p.id}>
-                <TableCell className="whitespace-nowrap font-medium">{p.pair}</TableCell>
+                <TableCell className="whitespace-nowrap font-medium">{p.pair}<span className="block text-[10px] text-muted-foreground">{p.price_source === "live" ? "Live price · demo" : "Sample price · demo"}</span></TableCell>
                 <TableCell>
                   <span className={cn("font-medium uppercase", p.side === "buy" ? "text-success" : "text-destructive")}>
                     {p.side}

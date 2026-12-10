@@ -34,3 +34,18 @@ describe("simulated trade result", () => {
     expect(pnlUsd("USD/JPY", "buy", 1, 150, 151)).toBe(662.25);
   });
 });
+
+describe("live price display rights", () => {
+  it("keeps Basic and personal plans off the customer-facing live feed", async () => {
+    const { permitsCustomerDisplay } = await import("@/lib/live-market");
+    expect(permitsCustomerDisplay("basic")).toBe(false);
+    expect(permitsCustomerDisplay("pro")).toBe(false);
+    expect(permitsCustomerDisplay("venture")).toBe(true);
+  });
+  it("refuses a live quote older than five minutes", async () => {
+    const { quoteIsFresh } = await import("@/lib/live-market");
+    const quote = { pair: "EUR/USD", price: 1.08, percent_change: 0, quoted_at: "2026-12-10T01:00:00Z", updated_at: "2026-12-10T01:00:00Z" };
+    expect(quoteIsFresh(quote, Date.parse("2026-12-10T01:04:59Z") / 1000)).toBe(true);
+    expect(quoteIsFresh(quote, Date.parse("2026-12-10T01:05:01Z") / 1000)).toBe(false);
+  });
+});

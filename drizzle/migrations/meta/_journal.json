@@ -22,6 +22,13 @@
       "when": 1796863856279,
       "tag": "0002_live_quotes_and_public_activity",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796865585282,
+      "tag": "0003_activity_updates_and_quote_freshness",
+      "breakpoints": true
     }
   ]
 }

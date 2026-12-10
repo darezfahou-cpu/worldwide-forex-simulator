@@ -4,6 +4,7 @@
 - [x] Support WhatsApp and email on the site
 - [x] Check everything in the running app
 - [ ] Waiting on owner: register with chrisfreeman551@gmail.com to become administrator; connect a market data provider for live prices
-- [ ] Live forex prices from a market data provider (falls back to labelled sample data when not connected)
-- [ ] Public activity feed on home page (masked names, labelled demo)
-- [ ] Demo account active, Real account shown as coming soon
+- [x] Twelve Data integration; tested Basic-plan fallback
+- [ ] Live prices wait on Twelve Data business plan/display rights; live charts and live-price trades cannot be exercised on current Basic plan
+- [x] Public activity feed on home page (masked names, labelled demo)
+- [x] Demo account active, Real account shown as coming soon
