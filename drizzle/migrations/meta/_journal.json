@@ -36,6 +36,20 @@
       "when": 1796867090370,
       "tag": "0004_independent_brokerage_simulation",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796958173574,
+      "tag": "0005_brokerage_price_rounding",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796958250676,
+      "tag": "0006_brokerage_risk_alias",
+      "breakpoints": true
     }
   ]
 }

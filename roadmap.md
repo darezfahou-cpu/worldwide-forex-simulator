@@ -14,3 +14,4 @@
 - [ ] Independent market engine, persistent candlesticks, quotes and configurable spreads.
 - [ ] Professional Real account workspace with funding, history, margin and order controls; preserve Demo.
 - [ ] Verify Real account trading, risk, persistence, authorization and mobile/desktop layouts.
+- [ ] Fix publishing-blocking Real-account syntax and type errors; verify regenerated routes and build.
