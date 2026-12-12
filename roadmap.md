@@ -14,4 +14,8 @@
 - [ ] Independent market engine, persistent candlesticks, quotes and configurable spreads.
 - [ ] Professional Real account workspace with funding, history, margin and order controls; preserve Demo.
 - [ ] Verify Real account trading, risk, persistence, authorization and mobile/desktop layouts.
-- [ ] Fix publishing-blocking Real-account syntax and type errors; verify regenerated routes and build.
+- [x] Publishing blocker fixed: full build passes; buy/sell, simulated funding, null SL/TP edits, closing, history and screen fit exercised as a temporary customer.
+- [ ] Super Admin: inspect existing controls/data, add server-authorized administration and audit logs.
+- [ ] Super Admin: customer restrictions, documented corrections, market configuration, settings and stored-record analytics.
+- [ ] Super Admin: persisted website drafts, preview and content publication without editing code.
+- [ ] Super Admin: verify permissions, sensitive-action confirmations and saved settings end to end.

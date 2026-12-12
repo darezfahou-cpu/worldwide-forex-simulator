@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_controls: {
+        Row: {
+          admin_note: string
+          funding_restricted: boolean
+          trading_restricted: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string
+          funding_restricted?: boolean
+          trading_restricted?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string
+          funding_restricted?: boolean
+          trading_restricted?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_controls_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       activity_feed: {
         Row: {
           created_at: string
@@ -38,6 +71,88 @@ export type Database = {
           who?: string
         }
         Relationships: []
+      }
+      admin_audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after_data: Json | null
+          before_data: Json | null
+          created_at: string
+          id: string
+          reason: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          created_at?: string
+          id?: string
+          reason: string
+          subject: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          created_at?: string
+          id?: string
+          reason?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      balance_corrections: {
+        Row: {
+          account_type: string
+          after_balance: number
+          amount: number
+          authorized_by: string
+          before_balance: number
+          created_at: string
+          id: string
+          reason: string
+          reference: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_type: string
+          after_balance: number
+          amount: number
+          authorized_by: string
+          before_balance: number
+          created_at?: string
+          id?: string
+          reason: string
+          reference: string
+          user_id: string
+        }
+        Update: {
+          account_type?: string
+          after_balance?: number
+          amount?: number
+          authorized_by?: string
+          before_balance?: number
+          created_at?: string
+          id?: string
+          reason?: string
+          reference?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "balance_corrections_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       brokerage_accounts: {
         Row: {
@@ -119,7 +234,9 @@ export type Database = {
       }
       brokerage_instruments: {
         Row: {
+          commission_per_lot: number
           decimals: number
+          enabled: boolean
           name: string
           phase: number
           pip_size: number
@@ -131,7 +248,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          commission_per_lot?: number
           decimals: number
+          enabled?: boolean
           name: string
           phase: number
           pip_size: number
@@ -142,7 +261,9 @@ export type Database = {
           volatility?: number
         }
         Update: {
+          commission_per_lot?: number
           decimals?: number
+          enabled?: boolean
           name?: string
           phase?: number
           pip_size?: number
@@ -406,6 +527,25 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_settings: {
+        Row: {
+          id: number
+          settings: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          settings?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          settings?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       positions: {
         Row: {
           close_price: number | null
@@ -494,6 +634,27 @@ export type Database = {
         }
         Relationships: []
       }
+      super_admin_members: {
+        Row: {
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          user_id: string
+        }
+        Update: {
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "super_admin_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transactions: {
         Row: {
           amount: number
@@ -558,6 +719,34 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      website_content: {
+        Row: {
+          draft: NonNullable<Json>
+          id: number
+          published: NonNullable<Json>
+          published_at: string | null
+          revision: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          draft?: NonNullable<Json>
+          id?: number
+          published?: NonNullable<Json>
+          published_at?: string | null
+          revision?: number
+          updated_at?: string
+        }
+        Update: {
+          draft?: NonNullable<Json>
+          id?: number
+          published?: NonNullable<Json>
+          published_at?: string | null
+          revision?: number
+          updated_at?: string
         }
         Relationships: []
       }
@@ -638,17 +827,23 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       live_feed_active: { Args: Record<PropertyKey, never>; Returns: boolean }
       masked_name: { Args: { _uid: string }; Returns: string }
       open_position: {
         Args: { _lots: number; _pair: string; _side: string }
         Returns: string
       }
+      public_website: { Args: Record<PropertyKey, never>; Returns: Json }
       request_transaction: {
         Args: { _amount: number; _method: string; _type: string }
         Returns: string
       }
       sample_price: { Args: { _pair: string }; Returns: number }
+      super_admin_action: {
+        Args: { _action: string; _data: Json; _reason: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin" | "user"
