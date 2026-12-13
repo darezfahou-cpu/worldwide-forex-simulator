@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useWebsite } from "@/components/website-provider";
 import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
@@ -20,16 +21,17 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 export function Logo({ compact = false }: { compact?: boolean }) {
+  const {content}=useWebsite();
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2.5">
-      <LogoMark />
+      {content.logo_url ? <img src={content.logo_url} alt="" width={36} height={36} className="size-9 shrink-0 object-contain" /> : <LogoMark />}
       <span className="min-w-0 leading-tight">
         <span className="block truncate font-display text-base font-semibold text-foreground">
-          Worldwide Forex
+          {content.brand || "Worldwide Forex"}
         </span>
         {!compact && (
           <span className="block truncate text-[10px] font-medium uppercase tracking-[0.22em] text-primary">
-            Trading Company
+            {content.tagline || "Trading Company"}
           </span>
         )}
       </span>

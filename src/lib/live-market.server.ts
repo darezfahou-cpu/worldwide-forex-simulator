@@ -24,6 +24,8 @@ async function provider(path: string, params: Record<string, string> = {}) {
 
 export async function refreshQuotes() {
   if (!process.env["UDC_TWELVE_DATA_API_KEY"]) return;
+  const { data: settings } = await db.from("platform_settings").select("settings").eq("id", 1).single();
+  if (settings?.settings && typeof settings.settings === "object" && !Array.isArray(settings.settings) && settings.settings["live_enabled"] === false) return;
   const { data: claimed, error: claimError } = await db.rpc("claim_market_refresh");
   if (claimError) throw claimError;
   if (!claimed) return;
@@ -52,6 +54,8 @@ export async function refreshQuotes() {
 }
 
 export async function readMarket() {
+  const { data: settings } = await db.from("platform_settings").select("settings").eq("id", 1).single();
+  if (settings?.settings && typeof settings.settings === "object" && !Array.isArray(settings.settings) && settings.settings["live_enabled"] === false) return { quotes: [], error: "Live market-data refresh is disabled by the administrator. Sample prices remain active.", connected: !!process.env["UDC_TWELVE_DATA_API_KEY"] };
   await refreshQuotes();
   const { data: feed, error } = await db.from("market_feed").select("last_success_at,last_error,refresh_seconds").eq("id", 1).single();
   if (error) throw error;

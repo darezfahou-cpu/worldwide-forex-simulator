@@ -844,6 +844,7 @@ export type Database = {
         Args: { _action: string; _data: Json; _reason: string }
         Returns: Json
       }
+      super_admin_totals: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "user"

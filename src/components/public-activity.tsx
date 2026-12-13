@@ -1,3 +1,4 @@
+import { useWebsite } from "@/components/website-provider";
 import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, UserRound, ArrowUpRight, CandlestickChart } from "lucide-react";
@@ -5,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { dateTime } from "@/lib/format";
 
 export function PublicActivity() {
+  const {notifications}=useWebsite();
   const queryClient = useQueryClient();
   const { data = [], isLoading, isError } = useQuery({
     queryKey: ["public-activity"],
@@ -24,6 +26,7 @@ export function PublicActivity() {
       }).subscribe();
     return () => { clearTimeout(timer); void supabase.removeChannel(channel); };
   }, [queryClient]);
+  if (!notifications) return null;
   return (
     <section className="border-t bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">

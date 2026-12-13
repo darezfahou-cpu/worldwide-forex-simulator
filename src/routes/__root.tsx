@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { WebsiteProvider } from "@/components/website-provider";
+import { getWebsite } from "@/lib/website.functions";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -76,6 +78,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData({ queryKey: ["website"], queryFn: () => getWebsite(), staleTime: 30000 }); },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -132,7 +135,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AuthListener />
-      <Outlet />
+      <WebsiteProvider><Outlet /></WebsiteProvider>
       <Toaster theme="dark" position="top-center" />
     </QueryClientProvider>
   );

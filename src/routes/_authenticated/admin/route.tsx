@@ -15,6 +15,7 @@ const tabs = [
   { to: "/admin", label: "Overview", exact: true },
   { to: "/admin/customers", label: "Customers", exact: false },
   { to: "/admin/transactions", label: "Transactions", exact: false },
+  { to: "/admin/control", label: "Super Admin", exact: false },
 ] as const;
 
 function AdminLayout() {

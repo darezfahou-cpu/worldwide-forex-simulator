@@ -18,5 +18,5 @@ export const controlActionSchema = z.discriminatedUnion("action",[
 ]);
 export type ControlAction = z.infer<typeof controlActionSchema>;
 export const publicWebsiteSchema = z.object({content:contentSchema,revision:z.number(),maintenance:z.boolean(),maintenance_message:z.string(),notifications:z.boolean()});
-export const defaultWebsite = {content:{},revision:0,maintenance:false,maintenance_message:"Scheduled maintenance. Please check back soon.",notifications:true};
+export const defaultWebsite: z.infer<typeof publicWebsiteSchema> = {content:{},revision:0,maintenance:false,maintenance_message:"Scheduled maintenance. Please check back soon.",notifications:true};
 export const settingsDefaults: PlatformSettings = {maintenance:false,maintenance_message:"Scheduled maintenance. Please check back soon.",deposit_min:0.01,deposit_max:1000000,withdrawal_min:0.01,withdrawal_max:1000000,notifications:true,live_enabled:true};

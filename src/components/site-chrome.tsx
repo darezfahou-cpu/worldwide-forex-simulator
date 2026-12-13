@@ -1,3 +1,4 @@
+import { useWebsite } from "@/components/website-provider";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
@@ -7,6 +8,7 @@ import { useSessionUser } from "@/hooks/use-platform";
 import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 export function SiteHeader() {
+  const {content}=useWebsite();
   const { data: user } = useSessionUser();
   const [menuOpen, setMenuOpen] = useState(false);
   return (
@@ -15,10 +17,10 @@ export function SiteHeader() {
         <div className="flex min-w-0 items-center gap-10">
           <Logo />
           <nav className="hidden items-center gap-6 text-sm text-muted-foreground lg:flex" aria-label="Main">
-            <a href="/#services" className="hover:text-foreground">Services</a>
-            <a href="/#markets" className="hover:text-foreground">Market insights</a>
-            <a href="/#why-us" className="hover:text-foreground">Why choose us</a>
-            <a href="/#faq" className="hover:text-foreground">FAQ</a>
+            <a href="/#services" className="hover:text-foreground">{content.nav_services || "Services"}</a>
+            <a href="/#markets" className="hover:text-foreground">{content.nav_markets || "Market insights"}</a>
+            <a href="/#why-us" className="hover:text-foreground">{content.nav_why || "Why choose us"}</a>
+            <a href="/#faq" className="hover:text-foreground">{content.nav_faq || "FAQ"}</a>
           </nav>
         </div>
         <div className="hidden items-center gap-2 sm:flex">
@@ -52,10 +54,10 @@ export function SiteHeader() {
             </>}
           </div>
           <div className="grid grid-cols-2 gap-2 text-sm">
-            <a href="/#services" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>Services</a>
-            <a href="/#markets" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>Market insights</a>
-            <a href="/#why-us" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>Why choose us</a>
-            <a href="/#faq" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>FAQ</a>
+            <a href="/#services" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>{content.nav_services || "Services"}</a>
+            <a href="/#markets" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>{content.nav_markets || "Market insights"}</a>
+            <a href="/#why-us" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>{content.nav_why || "Why choose us"}</a>
+            <a href="/#faq" className="rounded-md px-3 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>{content.nav_faq || "FAQ"}</a>
           </div>
         </nav>
       )}
@@ -64,14 +66,16 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const {content}=useWebsite();
+  const email=content.support_email || SUPPORT_EMAIL, whatsapp=content.support_whatsapp || SUPPORT_WHATSAPP;
+  const whatsappUrl=content.support_whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g,"")}` : SUPPORT_WHATSAPP_URL;
   return (
     <footer className="border-t bg-card/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            A forex trading platform with personal client accounts, a wallet and a market dashboard. This
-            version runs on simulated balances and sample market data.
+            {content.footer_text || "A forex trading platform with personal client accounts, a wallet and a market dashboard. This version runs on simulated balances and sample market data."}
           </p>
         </div>
         <div>
@@ -79,14 +83,14 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
             <li>
               Email:{" "}
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="break-all hover:text-foreground">
-                {SUPPORT_EMAIL}
+              <a href={`mailto:${email}`} className="break-all hover:text-foreground">
+                {email}
               </a>
             </li>
             <li>
               WhatsApp:{" "}
-              <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-foreground">
-                {SUPPORT_WHATSAPP}
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
+                {whatsapp}
               </a>
             </li>
           </ul>

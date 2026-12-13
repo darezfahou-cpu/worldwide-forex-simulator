@@ -57,6 +57,13 @@
       "when": 1797034209886,
       "tag": "0007_super_admin_control_center",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797142656314,
+      "tag": "0008_super_admin_exact_analytics",
+      "breakpoints": true
     }
   ]
 }
