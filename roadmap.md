@@ -19,3 +19,4 @@
 - [ ] Super Admin: customer restrictions, documented corrections, market configuration, settings and stored-record analytics.
 - [ ] Super Admin: persisted website drafts, preview and content publication without editing code.
 - [ ] Super Admin: verify permissions, sensitive-action confirmations and saved settings end to end.
+- [ ] Replace project from owner-provided source ZIP: waiting for upload and preservation choice; pause unfinished admin changes and preserve existing records meanwhile.
