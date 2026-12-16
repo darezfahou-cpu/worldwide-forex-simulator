@@ -3,7 +3,7 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { CandlestickChart, LayoutDashboard, LogOut, ShieldCheck, UserRound, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Logo, SimulatedNote } from "@/components/brand";
+import { Logo } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { isAdminQuery, profileQuery } from "@/lib/queries";
 import { SUPPORT_EMAIL, SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
@@ -136,7 +136,6 @@ function Shell() {
             <p className="mt-1 text-xs text-muted-foreground">Independent virtual balance, positions and transaction history. No real money is accepted.</p>
           </Link>
         </div>
-        <SimulatedNote className="mb-5" />
         <Outlet />
       </main>
 

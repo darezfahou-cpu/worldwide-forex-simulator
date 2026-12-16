@@ -149,11 +149,6 @@ function AuthPage() {
                 {busy ? "Please wait…" : register ? "Create account" : "Login"}
               </Button>
             </form>
-            {register && (
-              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                New accounts receive a simulated demo balance. It is not real money.
-              </p>
-            )}
           </>
         )}
       </main>
