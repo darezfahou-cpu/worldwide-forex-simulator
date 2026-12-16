@@ -149,6 +149,14 @@ function AuthPage() {
                 {busy ? "Please wait…" : register ? "Create account" : "Login"}
               </Button>
             </form>
+            {!register && (
+              <Link
+                to="/reset-password"
+                className="block text-center text-sm text-primary hover:underline"
+              >
+                Forgot your password?
+              </Link>
+            )}
           </>
         )}
       </main>
